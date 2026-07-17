@@ -36,6 +36,13 @@ If `sales-coach-hormozi.md` is missing, fall back to generic sales-coaching judg
 
 ## Phase 4: Write the Brief
 
+First, determine the meeting's actual date — not the processing date:
+- If the transcript was fetched via `fetch_transcript.sh`, use the transcript's `dateString` field.
+- If working from pasted text, use a date the user states or that the pasted transcript otherwise implies (e.g. a timestamp or "Meeting on ..." line).
+- Only if the meeting date genuinely cannot be determined (e.g. a terse pasted transcript with no date info) fall back to today's date, and explicitly note in the brief that the date is a fallback (processing date, not confirmed meeting date) rather than silently defaulting to it.
+
+Use this same meeting date consistently for both the `[Date]` field below and the output filename.
+
 Combine the pathway-specific output section (from `internal-recap.md` or `sales-coach-hormozi.md`) with the `### Content Ideas` section (from `content-ideas.md`) into one file:
 
 ```
@@ -49,7 +56,7 @@ Combine the pathway-specific output section (from `internal-recap.md` or `sales-
 [### Content Ideas section here]
 ```
 
-Write it to `meeting-briefs/YYYY-MM-DD-<company-or-topic>-<type>.md` (use today's date and a short slug of the company/topic).
+Write it to `meeting-briefs/YYYY-MM-DD-<company-or-topic>-<type>.md`, using the meeting's actual date (as determined above, matching the `[Date]` field) and a short slug of the company/topic — not the date the brief happens to be processed.
 
 Never write the raw transcript to disk — only this distilled brief.
 
